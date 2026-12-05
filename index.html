@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Für Lisa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: locker, direkt, wie eine Nachricht von Jamal.
+   IDEA: Leo, das Kuscheltier, führt durch ein Geschenk.
+   PICTURE: echte Köln-Fotos als Karten, Leo lugt über die Kante.
+   COLOUR and TYPE: Weiß, Schwarz, Leos Schalgrün, Leos Braun; Figtree fett.
+   LAYOUT: Leo zum Antippen, Foto-Hero, Kartenraster, Overlay, Ticket. */
+:root{color-scheme:light;--bg:#fff;--ink:#16161a;--mute:#5d5d66;--soft:#f2f2ef;--green:#86cf3c;--green2:#5ea51f;--brown:#7a4626}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:900;line-height:1.02;margin:0;letter-spacing:-.02em;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green2);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--green);color:#10200a;font-weight:800;font-size:17px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #16161a33}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 span,.hero p,.hero .btn{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<style>
+#gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;text-align:center;padding:24px;background:#fff;transition:opacity .6s,visibility .6s}
+#gate.gone{opacity:0;visibility:hidden}
+.leo{display:block;margin:0 auto;border:0;padding:0;background:none;width:min(240px,58vw);position:relative}
+.leo img{width:100%;display:block;animation:wob 2.6s ease-in-out infinite;transform-origin:50% 95%}
+.leo:hover img{animation-duration:.9s}
+.leo.jump img{animation:jump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wob{0%,65%,100%{transform:rotate(0)}72%{transform:rotate(-5deg)}80%{transform:rotate(4deg)}88%{transform:rotate(-2deg)}}
+@keyframes jump{40%{transform:translateY(-40px) scale(1.05)}}
+.bub{display:inline-block;position:relative;background:var(--ink);color:#fff;font-weight:800;padding:12px 18px;border-radius:18px;margin-bottom:18px;font-size:18px}
+.bub::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+#gate small{display:block;margin-top:14px;color:var(--mute);font-size:15px}
+</style>
+<div id="gate">
+  <div>
+    <div class="bub">Hi Lisa! Drück mich mal.</div>
+    <button class="leo" id="open" aria-label="Leo antippen"><img src="img/leo.png" alt="Leo, ein weißes Kuscheltier mit grünem Schal"></button>
+    <small>Holzi hat was für dich</small>
+  </div>
+</div>
+
+<style>
+.hero{position:relative;min-height:88svh;display:grid;align-items:end;padding:22px max(5vw,18px) clamp(32px,7vh,72px);overflow:hidden;isolation:isolate;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0000 35%,#000b 100%)}
+.hero h1{font-size:clamp(50px,11vw,124px)}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(40px)}
+.hero h1 .w{opacity:1;transform:none;animation:none!important}
+.hero.on h1 span{animation:pop .6s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(var(--i)*40ms + .2s)}
+@keyframes pop{to{opacity:1;transform:none}}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p{margin:16px 0 24px;font-size:clamp(19px,2.6vw,24px);font-weight:600;opacity:0;transition:opacity .8s 1.4s}
+.hero .btn{opacity:0;transition:opacity .8s 1.8s}
+.hero.on p,.hero.on .btn{opacity:1}
+</style>
+<header class="hero" id="hero">
+  <img src="img/hero.jpg" alt="Köln bei Nacht mit Dom und Weihnachtslichtern">
+  <div>
+    <h1 id="title" aria-label="Happy Birthday, liebe Lisa!">Happy Birthday,<br><em>liebe Lisa!</em></h1>
+    <p>Du bekommst von mir ein Event geschenkt. Such dir eins aus.</p>
+    <a class="btn" href="#wahl">Zu den Events</a>
+  </div>
+</header>
+
+<style>
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.band>h2{max-width:1240px;margin:0 auto;font-size:clamp(34px,6vw,56px)}
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,42vw),1fr));gap:clamp(40px,4vw,52px) clamp(14px,2.4vw,28px);padding-top:56px}
+.card{position:relative;display:block;width:100%;aspect-ratio:4/5;border:0;padding:0;border-radius:18px;background:var(--soft);color:#fff;text-align:left;transition:transform .35s cubic-bezier(.2,1.2,.4,1);box-shadow:0 18px 34px -24px #0009}
+.card .ph{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#000c 100%)}
+.card .lab{position:absolute;left:0;right:0;bottom:0;padding:14px 15px 16px;z-index:2}
+.card h3{font-size:clamp(18px,4.4vw,27px);hyphens:auto;overflow-wrap:anywhere}
+.card small{display:block;margin-top:4px;font-size:14px;opacity:.85}
+.card:hover,.card.peek{transform:translateY(-6px)}
+.card:hover img,.card.peek img{transform:scale(1.06)}
+.card.pick{box-shadow:0 0 0 4px var(--green)}
+.dice{background:var(--green);color:#10200a;display:grid;place-items:center;text-align:center}
+.dice .lab{position:static}
+.own{background:var(--soft);color:var(--ink);display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 2px #16161a1a}
+.own .lab{position:static}
+.own .lab>img{width:64px;height:auto;margin:0 auto 12px;display:block;transform:none!important}
+.own small{opacity:.7}
+.dice svg{width:70px;margin:0 auto 12px;display:block;transition:transform .6s}
+.dice:hover svg{transform:rotate(200deg)}
+.peekbox{position:absolute;bottom:calc(100% - 8px);left:var(--x,22%);width:84px;height:62px;overflow:hidden;pointer-events:none;z-index:3}
+.peekbox img{width:84px;display:block;transform:translateY(100%);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.card:hover .peekbox img,.card.peek .peekbox img,.card:focus-visible .peekbox img{transform:translateY(4%) rotate(var(--t,-6deg))}
+.foot{text-align:center;padding:10px 16px 30px;color:var(--mute)}
+.credits{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 50px;color:#8a8a92;font-size:13px;border-top:1px solid #0000001a}
+.credits summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.credits a{color:inherit}
+.credits ul{columns:2 260px;padding-left:18px}
+</style>
+<main class="band" id="wahl">
+  <h2>Welches Event willst du?</h2>
+  <div class="grid" id="grid"></div>
+</main>
+<p class="foot">Von Jamal</p>
+<footer class="credits"><details><summary>Fotonachweis</summary><ul id="cred"></ul></details></footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:70;background:#000c;display:grid;place-items:center;padding:14px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.ov.open{opacity:1;visibility:visible}
+.sheet{position:relative;width:min(900px,100%);max-height:calc(100svh - 28px);overflow:auto;background:#fff;border-radius:22px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);transform:translateY(20px);transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+.ov.open .sheet{transform:none}
+.stage{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000;color:#fff}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s}
+.slide img{width:100%;height:100%;object-fit:cover;transform-origin:var(--o,50% 50%)}
+.slide.on{opacity:1}
+.slide.on img{animation:kb 4.2s linear forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.22) translate(var(--dx,-3%),var(--dy,-2%))}}
+.slide figcaption{position:absolute;left:16px;right:16px;bottom:16px;font-weight:800;font-size:20px;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .6s .4s}
+.slide.on figcaption{opacity:1}
+.bars{position:absolute;top:12px;left:12px;right:60px;display:flex;gap:6px;z-index:2}
+.bars i{flex:1;height:3px;border-radius:3px;background:#ffffff55;overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.bars i.done b{width:100%}
+.bars i.run b{animation:bar 4.2s linear forwards}
+@keyframes bar{to{width:100%}}
+.tap{position:absolute;top:0;bottom:0;width:40%;z-index:2;background:none;border:0}
+.tap.l{left:0}.tap.r{right:0}
+.info{padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:12px}
+.info .where{color:var(--green2);font-weight:800;font-size:15px}
+.info h3{font-size:clamp(30px,4.4vw,42px)}
+.info p{margin:0;color:var(--mute)}
+.acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:10px}
+.ask{display:none;padding:16px;border-radius:16px;background:var(--soft)}
+.ask b{display:block;font-size:20px;margin-bottom:10px}
+.confirming .ask{display:block}.confirming .acts{display:none}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#0006;color:#fff;font-size:24px;line-height:1;z-index:5}
+@media(max-width:700px){.sheet{grid-template-columns:1fr}.stage{aspect-ratio:1/1}}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet" id="sheet">
+    <button class="x" id="close" aria-label="Schließen">×</button>
+    <div class="stage" id="stage"></div>
+    <div class="info">
+      <div class="where" id="mw"></div>
+      <h3 id="mt"></h3>
+      <p id="md"></p>
+      <div class="acts"><button class="btn" id="want">Das will ich</button><button class="btn ghost" id="back">Zurück</button></div>
+      <div class="ask"><b id="aq"></b><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="yes">Bestätigen</button><button class="btn ghost" id="no">Doch nicht</button></div></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.roll{position:fixed;inset:0;z-index:75;display:grid;place-items:center;background:#fff;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;text-align:center;padding:20px}
+.roll.open{opacity:1;visibility:visible}
+.win{width:min(320px,78vw);aspect-ratio:4/5;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 0 0 6px var(--green);margin:0 auto 18px;color:#fff}
+.win img{width:100%;height:100%;object-fit:cover}
+.win span{position:absolute;left:0;right:0;bottom:0;padding:14px;font-weight:900;font-size:24px;background:linear-gradient(#0000,#000c)}
+.roll p{font-weight:800;font-size:20px;margin:0}
+</style>
+<style>
+.fm{position:relative;width:min(480px,100%);background:#fff;border-radius:22px;padding:clamp(22px,4vw,32px);display:flex;flex-direction:column;gap:12px;transform:translateY(20px);transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+.ov.open .fm{transform:none}
+.fm>img{width:76px;margin:-70px auto 0}
+.fm h3{font-size:clamp(28px,5vw,38px);text-align:center}
+.fm label{font-weight:800;font-size:15px;display:grid;gap:6px}
+.fm input{font:inherit;font-size:17px;min-height:50px;padding:0 14px;border-radius:12px;border:2px solid #16161a26;background:#fff;color:var(--ink)}
+.fm input:focus{outline:none;border-color:var(--green2)}
+.fm .err{color:#c0392b;font-size:14px;min-height:1em;margin:0}
+.fm .x{background:var(--soft);color:var(--ink)}
+</style>
+<div class="ov" id="ovn" role="dialog" aria-modal="true" aria-labelledby="nt">
+  <form class="fm" id="fm" novalidate>
+    <button type="button" class="x" id="nclose" aria-label="Schließen">×</button>
+    <img src="img/leo.png" alt="">
+    <h3 id="nt">Eigenes Event</h3>
+    <label>Was willst du machen?<input id="nw" maxlength="60" placeholder="z. B. Essen beim Italiener" autocomplete="off"></label>
+    <label>Wo? (optional)<input id="nwo" maxlength="60" placeholder="z. B. Ehrenfeld" autocomplete="off"></label>
+    <p class="err" id="nerr"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" type="submit">Bestätigen</button><button class="btn ghost" type="button" id="ncancel">Zurück</button></div>
+  </form>
+</div>
+
+<div class="roll" id="roll" aria-live="polite"><div><div class="win"><img id="rimg" alt=""><span id="rt"></span></div><p id="rp">Leo würfelt …</p></div></div>
+
+<style>
+.done{position:fixed;inset:0;z-index:78;overflow:auto;background:#fff;display:none;place-items:center;padding:28px 16px}
+.done.open{display:grid}
+.done h2{font-size:clamp(34px,7vw,54px);text-align:center;margin-bottom:20px}
+.dwrap{position:relative;width:min(620px,100%);margin:0 auto}
+.dwrap>img.leo2{position:absolute;right:-6px;top:-74px;width:92px;transform:rotate(8deg);z-index:2}
+.ticket{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);background:var(--soft);border-radius:18px;overflow:hidden;animation:in .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes in{from{transform:translateY(40px) rotate(-3deg);opacity:0}}
+.ticket>img{width:100%;height:100%;object-fit:cover;min-height:220px}
+.dwrap.lo .leo2{display:none}
+.ticket>img.lo{object-fit:contain;background:#fff;padding:18px}
+.tk{padding:22px 22px 20px 24px;border-left:3px dashed #16161a33}
+.tk .k{font-size:13px;font-weight:800;color:var(--green2)}
+.tk h3{font-size:clamp(26px,4.5vw,34px);margin:6px 0 12px}
+.tk dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}
+.tk dt{color:var(--mute)}.tk dd{margin:0;font-weight:700}
+.dacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.hint{text-align:center;color:var(--mute);font-size:15px;margin:14px 0 0}
+@media(max-width:560px){.ticket{grid-template-columns:1fr}.ticket>img{max-height:200px}.tk{border-left:0;border-top:3px dashed #16161a33}}
+</style>
+<div class="done" id="done">
+  <div style="width:100%">
+    <h2>Abgemacht!</h2>
+    <div class="dwrap">
+      <img class="leo2" src="img/leo.png" alt="">
+      <div class="ticket">
+        <img id="ti" alt="">
+        <div class="tk">
+          <div class="k">Event-Gutschein</div>
+          <h3 id="tt"></h3>
+          <dl><dt>Für</dt><dd>Lisa</dd><dt>Wo</dt><dd id="tw"></dd><dt>Wann</dt><dd>Machen wir zusammen aus</dd><dt>Von</dt><dd>Jamal</dd></dl>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Mach am besten einen Screenshot.</p>
+    <div class="dacts"><a class="btn" id="wa" href="#">Jamal schreiben</a><button class="btn ghost" id="again">Anderes Event</button></div>
+  </div>
+</div>
+
+<script>
+{
+const A=[
+ {id:'kino',t:'Kino im Cinedom',s:'Film + Popcorn',w:'Cinedom, Mediapark',d:'Du suchst den Film aus. Popcorn und vorher Essen gehen sind mit drin.',p:[['kino1','Cinedom'],['kino2','Licht aus'],['kino3','Film ab']],x:'16%'},
+ {id:'eis',t:'Eislaufen',s:'Eisbahn am Heumarkt',w:'Heumarkt, Altstadt',d:'Schlittschuhlaufen auf der Eisbahn am Heumarkt, danach Kakao. Nach der Wintersaison im Lentpark.',p:[['eis1','Eisbahn am Heumarkt'],['eis2','Mitten in der Altstadt'],['eis3','Und los']],x:'56%'},
+ {id:'wm',t:'Weihnachtsmarkt',s:'Am Dom',w:'Roncalliplatz, am Dom',d:'Abends auf den Weihnachtsmarkt am Dom: Glühwein, Reibekuchen, danach runter an den Rhein.',p:[['wm1','Weihnachtsmarkt am Dom'],['wm2','Der Baum vorm Dom'],['wm3','Sterne'],['wm4','Eingang']],x:'30%'},
+ {id:'kl',t:'Bouldern',s:'Klettern ohne Seil',w:'Boulderhalle in Köln',d:'Bouldern in einer Halle in Köln. Schuhe kann man leihen, Anfängerrouten gibt es genug.',p:[['kl1','Bouldern'],['kl2','Boulderwand']],x:'60%'},
+ {id:'sch',t:'Schokoladen­museum',s:'Mit Schokobrunnen',w:'Rheinauhafen',d:'Ins Schokoladenmuseum am Rheinauhafen, mit Schokobrunnen. Danach Kaffee am Wasser.',p:[['sch1','Schokoladenmuseum'],['sch2','Rheinauhafen'],['sch3','Am Rhein']],x:'20%'},
+ {id:'seil',t:'Rheinseilbahn',s:'Über den Rhein',w:'Rheinpark – Zoo',d:'Mit der Seilbahn über den Rhein, danach Picknick im Rheinpark. Fährt ab dem Frühling wieder.',p:[['seil1','Rheinseilbahn'],['seil2','Über den Rhein']],x:'48%'}
+];
+const C=[['hero','2025-12-22-Heumarkt-060853.jpg','CC BY-SA 4.0'],['kino1','Cinedom Köln - Abends (8762-64).jpg','CC BY-SA 4.0'],['kino2','Lichtburg-Essen-Kinosaal-2025.jpg','CC BY-SA 4.0'],['kino3','Kinosaal im delphi LUX.jpg','CC BY-SA 4.0'],['eis1','2025-12-22-Heumarkt-060914.jpg','CC BY-SA 4.0'],['eis2','2025-12-22-Heumarkt-060732.jpg','CC BY-SA 4.0'],['eis3','Ice rink outdoors Aarhus 01.jpg','CC BY-SA 4.0'],['wm1','Weihnachtsmarkt Dom 2011 1.jpg','CC BY-SA 3.0'],['wm2','20181210 Kölner Dom Weihnachtsmarkt.jpg','CC BY 4.0'],['wm3','2025-11-30-Weihnachtsmarkt Dom-060156.jpg','CC BY-SA 4.0'],['wm4','Weihnachtsmarkt am Kölner Dom.jpg','CC BY-SA 4.0'],['kl1','Man climbing in bouldering gym.jpg','Wikimedia Commons'],['kl2','Bouldering 2019a.jpg','Wikimedia Commons'],['sch1','Köln, Schokoladenmuseum -- 2014 -- 1818.jpg','CC BY-SA 4.0'],['sch2','Imhoff-Schokoladenmuseum, Köln-0988.jpg','CC BY-SA 4.0'],['sch3','Köln, Schokoladenmuseum -- 2014 -- 1821.jpg','CC BY-SA 4.0'],['seil1','Rheinseilbahn Köln, Gondel - Kölner Zoo.jpg','CC BY 3.0'],['seil2','Zoobrücke (Zoo bridge) and Rheinseilbahn over the Rhine in Cologne, Germany.jpg','CC BY-SA 3.0']];
+const $=s=>document.querySelector(s);
+const PEEK='<span class="peekbox"><img src="img/leo-peek.png" alt=""></span>';
+const g=$('#grid');
+g.innerHTML=A.map((a,i)=>`<button class="card" data-i="${i}" style="--x:${a.x};--t:${i%2?'7deg':'-7deg'}" aria-label="${a.t} ansehen">${PEEK}<span class="ph"><img src="img/${a.p[0][0]}.jpg" alt="" loading="lazy"></span><span class="lab"><h3>${a.t}</h3><small>${a.s}</small></span></button>`).join('')+
+`<button class="card own" id="own" style="--x:52%;--t:-5deg" aria-label="Eigenes Event aufschreiben">${PEEK}<span class="lab"><img src="img/leo.png" alt=""><h3>Eigenes Event</h3><small>Schreib selbst was rein</small></span></button>`+
+`<button class="card dice" id="rnd" style="--x:40%;--t:5deg" aria-label="Zufälliges Event">${PEEK}<span class="lab"><svg viewBox="0 0 80 80"><rect x="6" y="6" width="68" height="68" rx="16" fill="#fff"/><g fill="#16161a"><circle cx="24" cy="24" r="6"/><circle cx="56" cy="24" r="6"/><circle cx="40" cy="40" r="6"/><circle cx="24" cy="56" r="6"/><circle cx="56" cy="56" r="6"/></g></svg><h3>Zufall</h3><small>Leo sucht aus</small></span></button>`;
+$('#cred').innerHTML=C.map(c=>`<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[1].replace(/ /g,'_'))}">${c[1]}</a> · ${c[2]}</li>`).join('');
+
+const T=$('#title');let n=0;
+T.innerHTML=T.innerHTML.replace(/(<[^>]+>)|([^<\s]+)/g,(m,tag,w)=>tag?tag:`<span class="w" style="white-space:nowrap">${[...w].map(ch=>`<span style="--i:${n++}">${ch}</span>`).join('')}</span>`);
+const hero=$('#hero');
+try{history.scrollRestoration='manual'}catch(e){}if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}window.scrollTo(0,0);
+
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[],run=false;
+function fit(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}fit();addEventListener('resize',fit);
+const COL=['#86cf3c','#ffd23f','#ff5a5f','#3fa7ff','#ffffff','#b66dff','#7a4626'];
+function burst(x,y,ang,spread,n,v){for(let i=0;i<n;i++){const a=(ang+(Math.random()-.5)*spread)*Math.PI/180,sp=v*(.45+Math.random()*.7);
+ P.push({x,y,vx:Math.cos(a)*sp,vy:-Math.sin(a)*sp,w:6+Math.random()*7,h:4+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:COL[i%COL.length],t:0,life:160+Math.random()*120,round:Math.random()<.3})}
+ if(!run){run=true;requestAnimationFrame(step)}}
+function step(){cx.clearRect(0,0,innerWidth,innerHeight);
+ P=P.filter(p=>p.t<p.life&&p.y<innerHeight+40);
+ for(const p of P){p.t++;p.vx*=.985;p.vy=p.vy*.985+.32;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+  cx.save();cx.globalAlpha=Math.min(1,(p.life-p.t)/40);cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,Math.cos(p.t*.12+p.r));cx.fillStyle=p.c;
+  if(p.round){cx.beginPath();cx.arc(0,0,p.h/1.6,0,7);cx.fill()}else cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+ if(P.length)requestAnimationFrame(step);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
+function party(big){const W=innerWidth,H=innerHeight,n=big?150:80;
+ burst(0,H*.8,60,55,n,big?26:20);burst(W,H*.8,120,55,n,big?26:20);
+ if(big){let k=0;const t=setInterval(()=>{burst(W*(.15+Math.random()*.7),H*(.25+Math.random()*.25),90,360,45,11);if(++k>5)clearInterval(t)},380)}}
+
+$('#open').addEventListener('click',()=>{const l=$('#open');l.classList.add('jump');party(false);setTimeout(()=>{window.scrollTo(0,0);$('#gate').classList.add('gone');hero.classList.add('on');setTimeout(()=>party(true),300)},650)});
+
+const ov=$('#ov'),stage=$('#stage'),sheet=$('#sheet');let cur=null,si=0,timer=null;
+function show(i){const sl=[...stage.querySelectorAll('.slide')],bs=[...stage.querySelectorAll('.bars i')];si=(i+sl.length)%sl.length;
+ sl.forEach((s,k)=>s.classList.toggle('on',k===si));bs.forEach((b,k)=>{b.className=k<si?'done':k===si?'run':''});
+ clearTimeout(timer);timer=setTimeout(()=>show(si+1),4200)}
+function openAct(i){cur=A[i];sheet.classList.remove('confirming');
+ const o=['30% 40%','70% 30%','50% 70%','40% 60%'],d=[['-3%','-2%'],['3%','-2%'],['-2%','2%'],['2%','2%']];
+ stage.innerHTML=`<div class="bars">${cur.p.map(()=>'<i><b></b></i>').join('')}</div>`+cur.p.map((p,k)=>`<figure class="slide" style="--o:${o[k%4]};--dx:${d[k%4][0]};--dy:${d[k%4][1]}"><img src="img/${p[0]}.jpg" alt="${p[1]}"><figcaption>${p[1]}</figcaption></figure>`).join('')+'<button class="tap l" aria-label="Zurück"></button><button class="tap r" aria-label="Weiter"></button>';
+ stage.querySelector('.l').onclick=()=>show(si-1);stage.querySelector('.r').onclick=()=>show(si+1);
+ $('#mw').textContent=cur.w;$('#mt').textContent=cur.t.replace('­','');$('#md').textContent=cur.d;
+ $('#aq').textContent=`${cur.t.replace('­','')}, sicher?`;
+ ov.classList.add('open');document.body.style.overflow='hidden';show(0);setTimeout(()=>$('#want').focus(),350)}
+function closeAct(){ov.classList.remove('open');clearTimeout(timer);document.body.style.overflow=''}
+g.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;if(c.id==='rnd')roll();else if(c.id==='own')openOwn();else openAct(+c.dataset.i)});
+$('#close').onclick=closeAct;$('#back').onclick=closeAct;
+ov.addEventListener('click',e=>{if(e.target===ov)closeAct()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAct();if(ov.classList.contains('open')){if(e.key==='ArrowRight')show(si+1);if(e.key==='ArrowLeft')show(si-1)}});
+$('#want').onclick=()=>{sheet.classList.add('confirming');$('#yes').focus()};
+$('#no').onclick=()=>sheet.classList.remove('confirming');
+$('#yes').onclick=()=>{closeAct();finish(cur,true)};
+
+function finish(a,fresh){const t=a.t.replace('­','');const ti=$('#ti');ti.classList.toggle('lo',!!a.own);$('.dwrap').classList.toggle('lo',!!a.own);ti.src=a.own?'img/leo.png':`img/${a.p[0][0]}.jpg`;$('#ti').alt=t;$('#tt').textContent=t;$('#tw').textContent=a.w;
+ $('#wa').href='https://wa.me/?text='+encodeURIComponent(`Ich nehm: ${t}!`);
+ $('#done').classList.add('open');document.body.style.overflow='hidden';
+ document.querySelectorAll('.card').forEach(c=>c.classList.toggle('pick',A[+c.dataset.i]===a));
+ if(fresh){try{localStorage.setItem('lisa-pick',a.own?JSON.stringify({t:a.t,w:a.w}):a.id)}catch(e){}setTimeout(()=>party(true),300)}}
+$('#again').onclick=()=>{$('#done').classList.remove('open');document.body.style.overflow='';try{localStorage.removeItem('lisa-pick')}catch(e){}$('#wahl').scrollIntoView()};
+
+function roll(){const R=$('#roll'),img=$('#rimg'),rt=$('#rt'),rp=$('#rp');R.classList.add('open');rp.textContent='Leo würfelt …';
+ const end=Math.floor(Math.random()*A.length);let k=Math.floor(Math.random()*A.length),delay=70,steps=0;const total=18+((end-k+A.length)%A.length);
+ const tick=()=>{k=(k+1)%A.length;img.src=`img/${A[k].p[0][0]}.jpg`;rt.textContent=A[k].t.replace('­','');
+  if(++steps>=total){rp.textContent='Das wird’s!';burst(innerWidth/2,innerHeight*.45,90,360,90,15);setTimeout(()=>{R.classList.remove('open');openAct(k)},1300);return}
+  delay*=steps>total-7?1.35:1.04;setTimeout(tick,delay)};tick()}
+
+if(matchMedia('(hover:none)').matches&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('peek',e.isIntersecting)),{rootMargin:'-42% 0px -42% 0px'});
+ document.querySelectorAll('.card').forEach(c=>io.observe(c))}
+
+const ovn=$('#ovn');
+function openOwn(){$('#nerr').textContent='';ovn.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('#nw').focus(),300)}
+function closeOwn(){ovn.classList.remove('open');document.body.style.overflow=''}
+$('#nclose').onclick=closeOwn;$('#ncancel').onclick=closeOwn;
+ovn.addEventListener('click',e=>{if(e.target===ovn)closeOwn()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeOwn()});
+$('#fm').addEventListener('submit',e=>{e.preventDefault();const t=$('#nw').value.trim(),w=$('#nwo').value.trim();
+ if(!t){$('#nerr').textContent='Schreib kurz rein, was du machen willst.';$('#nw').focus();return}
+ closeOwn();finish({own:true,t,w:w||'Sagst du mir'},true)});
+let saved=null;try{saved=localStorage.getItem('lisa-pick')}catch(e){}
+let sa=A.find(a=>a.id===saved);
+if(!sa&&saved&&saved[0]==='{'){try{const o=JSON.parse(saved);if(o.t)sa={own:true,t:String(o.t),w:String(o.w||'')}}catch(e){}}
+if(sa){$('#gate').classList.add('gone');hero.classList.add('on');finish(sa,false)}
+}
+</script>
+</body>
+</html>
