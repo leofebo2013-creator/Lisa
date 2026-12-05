@@ -47,7 +47,7 @@ button{font:inherit;cursor:pointer}
 <div id="gate">
   <div>
     <div class="bub">Hi Lisa! Drück mich mal.</div>
-    <button class="leo" id="open" aria-label="Leo antippen"><img src="img/leo.png" alt="Leo, ein weißes Kuscheltier mit grünem Schal"></button>
+    <button class="leo" id="open" aria-label="Leo antippen"><img src="leo.png" alt="Leo, ein weißes Kuscheltier mit grünem Schal"></button>
     <small>Holzi hat was für dich</small>
   </div>
 </div>
@@ -67,7 +67,7 @@ button{font:inherit;cursor:pointer}
 .hero.on p,.hero.on .btn{opacity:1}
 </style>
 <header class="hero" id="hero">
-  <img src="img/hero.jpg" alt="Köln bei Nacht mit Dom und Weihnachtslichtern">
+  <img src="hero.jpg" alt="Köln bei Nacht mit Dom und Weihnachtslichtern">
   <div>
     <h1 id="title" aria-label="Happy Birthday, liebe Lisa!">Happy Birthday,<br><em>liebe Lisa!</em></h1>
     <p>Du bekommst von mir ein Event geschenkt. Such dir eins aus.</p>
@@ -181,7 +181,7 @@ button{font:inherit;cursor:pointer}
 <div class="ov" id="ovn" role="dialog" aria-modal="true" aria-labelledby="nt">
   <form class="fm" id="fm" novalidate>
     <button type="button" class="x" id="nclose" aria-label="Schließen">×</button>
-    <img src="img/leo.png" alt="">
+    <img src="leo.png" alt="">
     <h3 id="nt">Eigenes Event</h3>
     <label>Was willst du machen?<input id="nw" maxlength="60" placeholder="z. B. Essen beim Italiener" autocomplete="off"></label>
     <label>Wo? (optional)<input id="nwo" maxlength="60" placeholder="z. B. Ehrenfeld" autocomplete="off"></label>
@@ -216,7 +216,7 @@ button{font:inherit;cursor:pointer}
   <div style="width:100%">
     <h2>Abgemacht!</h2>
     <div class="dwrap">
-      <img class="leo2" src="img/leo.png" alt="">
+      <img class="leo2" src="leo.png" alt="">
       <div class="ticket">
         <img id="ti" alt="">
         <div class="tk">
@@ -243,10 +243,10 @@ const A=[
 ];
 const C=[['hero','2025-12-22-Heumarkt-060853.jpg','CC BY-SA 4.0'],['kino1','Cinedom Köln - Abends (8762-64).jpg','CC BY-SA 4.0'],['kino2','Lichtburg-Essen-Kinosaal-2025.jpg','CC BY-SA 4.0'],['kino3','Kinosaal im delphi LUX.jpg','CC BY-SA 4.0'],['eis1','2025-12-22-Heumarkt-060914.jpg','CC BY-SA 4.0'],['eis2','2025-12-22-Heumarkt-060732.jpg','CC BY-SA 4.0'],['eis3','Ice rink outdoors Aarhus 01.jpg','CC BY-SA 4.0'],['wm1','Weihnachtsmarkt Dom 2011 1.jpg','CC BY-SA 3.0'],['wm2','20181210 Kölner Dom Weihnachtsmarkt.jpg','CC BY 4.0'],['wm3','2025-11-30-Weihnachtsmarkt Dom-060156.jpg','CC BY-SA 4.0'],['wm4','Weihnachtsmarkt am Kölner Dom.jpg','CC BY-SA 4.0'],['kl1','Man climbing in bouldering gym.jpg','Wikimedia Commons'],['kl2','Bouldering 2019a.jpg','Wikimedia Commons'],['sch1','Köln, Schokoladenmuseum -- 2014 -- 1818.jpg','CC BY-SA 4.0'],['sch2','Imhoff-Schokoladenmuseum, Köln-0988.jpg','CC BY-SA 4.0'],['sch3','Köln, Schokoladenmuseum -- 2014 -- 1821.jpg','CC BY-SA 4.0'],['seil1','Rheinseilbahn Köln, Gondel - Kölner Zoo.jpg','CC BY 3.0'],['seil2','Zoobrücke (Zoo bridge) and Rheinseilbahn over the Rhine in Cologne, Germany.jpg','CC BY-SA 3.0']];
 const $=s=>document.querySelector(s);
-const PEEK='<span class="peekbox"><img src="img/leo-peek.png" alt=""></span>';
+const PEEK='<span class="peekbox"><img src="leo-peek.png" alt=""></span>';
 const g=$('#grid');
-g.innerHTML=A.map((a,i)=>`<button class="card" data-i="${i}" style="--x:${a.x};--t:${i%2?'7deg':'-7deg'}" aria-label="${a.t} ansehen">${PEEK}<span class="ph"><img src="img/${a.p[0][0]}.jpg" alt="" loading="lazy"></span><span class="lab"><h3>${a.t}</h3><small>${a.s}</small></span></button>`).join('')+
-`<button class="card own" id="own" style="--x:52%;--t:-5deg" aria-label="Eigenes Event aufschreiben">${PEEK}<span class="lab"><img src="img/leo.png" alt=""><h3>Eigenes Event</h3><small>Schreib selbst was rein</small></span></button>`+
+g.innerHTML=A.map((a,i)=>`<button class="card" data-i="${i}" style="--x:${a.x};--t:${i%2?'7deg':'-7deg'}" aria-label="${a.t} ansehen">${PEEK}<span class="ph"><img src="${a.p[0][0]}.jpg" alt="" loading="lazy"></span><span class="lab"><h3>${a.t}</h3><small>${a.s}</small></span></button>`).join('')+
+`<button class="card own" id="own" style="--x:52%;--t:-5deg" aria-label="Eigenes Event aufschreiben">${PEEK}<span class="lab"><img src="leo.png" alt=""><h3>Eigenes Event</h3><small>Schreib selbst was rein</small></span></button>`+
 `<button class="card dice" id="rnd" style="--x:40%;--t:5deg" aria-label="Zufälliges Event">${PEEK}<span class="lab"><svg viewBox="0 0 80 80"><rect x="6" y="6" width="68" height="68" rx="16" fill="#fff"/><g fill="#16161a"><circle cx="24" cy="24" r="6"/><circle cx="56" cy="24" r="6"/><circle cx="40" cy="40" r="6"/><circle cx="24" cy="56" r="6"/><circle cx="56" cy="56" r="6"/></g></svg><h3>Zufall</h3><small>Leo sucht aus</small></span></button>`;
 $('#cred').innerHTML=C.map(c=>`<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[1].replace(/ /g,'_'))}">${c[1]}</a> · ${c[2]}</li>`).join('');
 
@@ -279,7 +279,7 @@ function show(i){const sl=[...stage.querySelectorAll('.slide')],bs=[...stage.que
  clearTimeout(timer);timer=setTimeout(()=>show(si+1),4200)}
 function openAct(i){cur=A[i];sheet.classList.remove('confirming');
  const o=['30% 40%','70% 30%','50% 70%','40% 60%'],d=[['-3%','-2%'],['3%','-2%'],['-2%','2%'],['2%','2%']];
- stage.innerHTML=`<div class="bars">${cur.p.map(()=>'<i><b></b></i>').join('')}</div>`+cur.p.map((p,k)=>`<figure class="slide" style="--o:${o[k%4]};--dx:${d[k%4][0]};--dy:${d[k%4][1]}"><img src="img/${p[0]}.jpg" alt="${p[1]}"><figcaption>${p[1]}</figcaption></figure>`).join('')+'<button class="tap l" aria-label="Zurück"></button><button class="tap r" aria-label="Weiter"></button>';
+ stage.innerHTML=`<div class="bars">${cur.p.map(()=>'<i><b></b></i>').join('')}</div>`+cur.p.map((p,k)=>`<figure class="slide" style="--o:${o[k%4]};--dx:${d[k%4][0]};--dy:${d[k%4][1]}"><img src="${p[0]}.jpg" alt="${p[1]}"><figcaption>${p[1]}</figcaption></figure>`).join('')+'<button class="tap l" aria-label="Zurück"></button><button class="tap r" aria-label="Weiter"></button>';
  stage.querySelector('.l').onclick=()=>show(si-1);stage.querySelector('.r').onclick=()=>show(si+1);
  $('#mw').textContent=cur.w;$('#mt').textContent=cur.t.replace('­','');$('#md').textContent=cur.d;
  $('#aq').textContent=`${cur.t.replace('­','')}, sicher?`;
@@ -293,7 +293,7 @@ $('#want').onclick=()=>{sheet.classList.add('confirming');$('#yes').focus()};
 $('#no').onclick=()=>sheet.classList.remove('confirming');
 $('#yes').onclick=()=>{closeAct();finish(cur,true)};
 
-function finish(a,fresh){const t=a.t.replace('­','');const ti=$('#ti');ti.classList.toggle('lo',!!a.own);$('.dwrap').classList.toggle('lo',!!a.own);ti.src=a.own?'img/leo.png':`img/${a.p[0][0]}.jpg`;$('#ti').alt=t;$('#tt').textContent=t;$('#tw').textContent=a.w;
+function finish(a,fresh){const t=a.t.replace('­','');const ti=$('#ti');ti.classList.toggle('lo',!!a.own);$('.dwrap').classList.toggle('lo',!!a.own);ti.src=a.own?'leo.png':`${a.p[0][0]}.jpg`;$('#ti').alt=t;$('#tt').textContent=t;$('#tw').textContent=a.w;
  $('#wa').href='https://wa.me/?text='+encodeURIComponent(`Ich nehm: ${t}!`);
  $('#done').classList.add('open');document.body.style.overflow='hidden';
  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('pick',A[+c.dataset.i]===a));
@@ -302,7 +302,7 @@ $('#again').onclick=()=>{$('#done').classList.remove('open');document.body.style
 
 function roll(){const R=$('#roll'),img=$('#rimg'),rt=$('#rt'),rp=$('#rp');R.classList.add('open');rp.textContent='Leo würfelt …';
  const end=Math.floor(Math.random()*A.length);let k=Math.floor(Math.random()*A.length),delay=70,steps=0;const total=18+((end-k+A.length)%A.length);
- const tick=()=>{k=(k+1)%A.length;img.src=`img/${A[k].p[0][0]}.jpg`;rt.textContent=A[k].t.replace('­','');
+ const tick=()=>{k=(k+1)%A.length;img.src=`${A[k].p[0][0]}.jpg`;rt.textContent=A[k].t.replace('­','');
   if(++steps>=total){rp.textContent='Das wird’s!';burst(innerWidth/2,innerHeight*.45,90,360,90,15);setTimeout(()=>{R.classList.remove('open');openAct(k)},1300);return}
   delay*=steps>total-7?1.35:1.04;setTimeout(tick,delay)};tick()}
 
